@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Website</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: #f3e5f5;
+    }
+
+    /* Header */
+    header {
+      padding: 60px;
+      text-align: center;
+      background: #6a1b9a;
+      color: white;
+    }
+
+    /* Navigation bar */
+    .navbar {
+      display: flex;
+      background-color: #4a148c;
+    }
+    .navbar a {
+      color: white;
+      padding: 14px 20px;
+      text-decoration: none;
+      text-align: center;
+      transition: 0.3s;
+    }
+    .navbar a:hover {
+      background-color: #ab47bc;
+      color: #fff;
+    }
+
+    /* Layout container */
+    .container { display: flex; flex-wrap: wrap; }
+
+    /* Sidebar */
+    .side {
+      flex: 30%;
+      background-color: #e1bee7;
+      padding: 20px;
+    }
+
+    /* Main content */
+    .main {
+      flex: 70%;
+      background-color: #f3e5f5;
+      padding: 20px;
+    }
+
+    /* Fake image blocks */
+    .fakeimg {
+      background-color: #ba68c8;
+      width: 100%;
+      padding: 20px;
+      border: 3px solid #6a1b9a;
+      transition: transform 0.3s;
+      margin-bottom: 10px;
+    }
+    .fakeimg:hover { transform: scale(1.05); }
+
+    /* Background images */
+    .image1, .image2, .image3 {
+      width: 100%;
+      height: 200px;
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-position: center;
+      border: 5px solid #4a148c;
+      transition: transform 0.3s, box-shadow 0.3s;
+      margin-bottom: 20px;
+    }
+    .image1 { background-image: url("pic.jpg"); }
+    .image2 { background-image: url("feu.jpg"); }
+    .image3 { background-image: url("mmm.jpg"); }
+    .image1:hover, .image2:hover, .image3:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 15px rgba(106, 27, 154, 0.6);
+    }
+
+    /* Footer */
+    footer {
+      padding: 20px;
+      text-align: center;
+      background: #6a1b9a;
+      color: white;
+    }
+
+    /* Responsive layout */
+    @media screen and (max-width: 700px) {
+      .container, .navbar { flex-direction: column; }
+    }
+
+    /* Popup window */
+    .popup {
+      display: none;
+      position: fixed;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      background: #fff;
+      border: 3px solid #6a1b9a;
+      padding: 20px;
+      z-index: 1000;
+      width: 60%;
+      max-width: 500px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    }
+    .popup h2 { margin-top: 0; color: #6a1b9a; }
+    .popup .close {
+      float: right;
+      cursor: pointer;
+      color: #6a1b9a;
+      font-weight: bold;
+    }
+
+    /* Overlay background */
+    .overlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.5);
+      z-index: 999;
+    }
+
+    .social-icons {
+  margin-top: 10px;
+}
+
+.social-icons a {
+  color: white;
+  margin: 0 10px;
+  font-size: 24px;
+  transition: color 0.3s;
+}
+
+.social-icons a:hover {
+  color: #ab47bc; 
+}
+
+  </style>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+  <h1>My Website</h1>
+  <p>With a <b>flexible</b> layout.</p>
+</header>
+
+<!-- Navigation Bar -->
+<div class="navbar">
+  <a href="#" onclick="openPopup('about')">About me</a>
+  <a href="#" onclick="openPopup('hobbies')">Hobbies</a>
+  <a href="#" onclick="openPopup('experience')">Experience</a>
+  <a href="#" onclick="openPopup('skills')">Skills</a>
+</div>
+
+<!-- Popup + Overlay -->
+<div class="overlay" id="overlay" onclick="closePopup()"></div>
+<div id="popup" class="popup">
+  <span class="close" onclick="closePopup()">X</span>
+  <div id="popup-content"></div>
+</div>
+
+<!-- Content Container -->
+<div class="container">
+  <div class="side">
+    <h2>About Me</h2>
+    <h5>Photo of me:</h5>
+    <div class="image1"></div>
+    <p>I'm Johnmiel Toyco, a passionate developer with rudimentary skills.</p>
+
+    <h3>Skills</h3>
+    <div class="fakeimg">I am capable of editing videos</div>
+    <div class="fakeimg">Some coding</div>
+    <div class="fakeimg">I am a fast learner</div>
+    <div class="fakeimg">I can touch type</div>
+  </div>
+
+  <div class="main">
+    <h2>Toyco Johnmiel J,</h2>
+    <h5>Hobbies</h5>
+    <div class="image3"></div>
+    <p>I usually play a variety of games and comics as well as exercise once in a while. I also sometimes binge watch shows and movies.</p>
+  
+    <h2>Experiences</h2>
+    <h5>My education and experience</h5>
+    <div class="image2"></div>
+    <p>My education consists of going into a private Christian school since elementary to junior high school, taking STEM strand in FEU Diliman for senior high school, and into BSIT course in NU Fairview college. In that time I managed to create and edit videos, code, networking, speak and understand English coherently, etc. I also created my own physical server I use to host my Minecraft server. I also learned to install all kinds of OS into machines using flash drives and such. These are a few experiences I accumulated.</p>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer>
+  <h2>Connect with me</h2>
+  <div class="social-icons">
+    <a href="https://facebook.com/yourprofile" target="_blank"><i class="fab fa-facebook-f"></i></a>
+    <a href="https://twitter.com/yourprofile" target="_blank"><i class="fab fa-twitter"></i></a>
+    <a href="https://instagram.com/yourprofile" target="_blank"><i class="fab fa-instagram"></i></a>
+    <a href="https://linkedin.com/in/yourprofile" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+    <a href="https://github.com/yourprofile" target="_blank"><i class="fab fa-github"></i></a>
+  </div>
+</footer>
+
+<!-- Font Awesome CDN -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<script>
+function openPopup(section) {
+  let content = "";
+  switch(section) {
+    case "about":
+      content = "<h2>About Me</h2><p>I'm Johnmiel Toyco, a passionate developer with rudimentary skills.</p>";
+      break;
+    case "hobbies":
+      content = "<h2>Hobbies</h2><p>I usually play games, read comics, exercise, and binge watch shows.</p>";
+      break;
+    case "experience":
+      content = "<h2>Experience</h2><p>Education from FEU Diliman and NU Fairview, coding, networking, video editing, and server hosting.</p>";
+      break;
+    case "skills":
+      content = "<h2>Skills</h2><ul><li>Video editing</li><li>Coding</li><li>Fast learner</li><li>Touch typing</li></ul>";
+      break;
+  }
+  document.getElementById("popup-content").innerHTML = content;
+  document.getElementById("popup").style.display = "block";
+  document.getElementById("overlay").style.display = "block";
+}
+
+function closePopup() {
+  document.getElementById("popup").style.display = "none";
+  document.getElementById("overlay").style.display = "none";
+}
+</script>
+
+</body>
+</html>
